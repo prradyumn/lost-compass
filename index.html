@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1220" />
+  <title>The Lost Compass</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div class="splash" id="splash"><b>The Lost Compass</b><div class="bar"><i></i></div><span>Packing Grandpa’s tin box…</span></div>
+  <div class="rotate" id="rotate"><b>Turn your phone sideways</b><span>The mountains need a wide screen.</span></div>
+  <div class="sr" id="live" aria-live="polite"></div>
+  <div class="wrap"><div class="stage" id="stage">
+    <div class="vignette" id="vignette"></div>
+    <div class="focus" id="focus" aria-hidden="true"><i></i></div>
+    <div class="flash" id="flash"></div>
+    <div class="lbox top"></div><div class="lbox bot"></div>
+    <div class="lower3" id="lower3" hidden><small></small><b></b><i></i><span></span></div>
+    <div class="caption" id="caption" hidden></div>
+
+    <section class="screen title" id="s-title" hidden>
+      <div class="title-box">
+        <p class="kick">A science game · Class 6</p>
+        <h1>The Lost Compass</h1>
+        <p class="sub">Fog is rolling over the Thangu meadows. Learn a magnet’s secrets and find the way to the herders’ camp.</p>
+        <div class="row"><button class="btn primary big" id="btn-play">Play</button><button class="btn ghost" id="btn-story">Watch the story</button></div>
+        <div class="row small"><button class="chip btn-voice" aria-pressed="true">Voice</button><button class="chip btn-sfx" aria-pressed="true">Sounds</button><button class="chip btn-fs">Full screen</button></div>
+      </div>
+    </section>
+
+    <section class="screen story" id="s-story" hidden aria-label="Story"></section>
+
+    <section class="screen explore" id="s-explore" hidden>
+      <header class="hud"><button class="round" id="ex-home" aria-label="Back to the title">‹</button><div><small id="ex-n"></small><b id="ex-title"></b><span id="ex-quest"></span></div></header>
+      <div class="stops" id="stops" aria-label="Your journey"></div>
+      <div class="goal" id="ex-goal" hidden><i></i><span></span></div>
+      <div class="tools"><button class="round btn-voice" aria-label="Voice on or off"><svg viewBox="0 0 24 24" width="55%" height="55%" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="round btn-fs" aria-label="Full screen"><svg viewBox="0 0 24 24" width="55%" height="55%" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="edge" id="edge" hidden><i></i><b></b><span></span></div>
+      <div class="joy" id="joy" aria-label="Walk"><i></i></div>
+      <div class="compass" id="compass" hidden><canvas width="200" height="200"></canvas><b>N</b></div>
+      <div class="walk-hint" id="walk-hint" hidden></div>
+    </section>
+
+    <section class="screen play" id="s-play" hidden>
+      <header class="hud"><button class="round" id="btn-back" aria-label="Back to the trail">‹</button><div><small id="lv-n"></small><b id="lv-title"></b><span id="lv-quest"></span></div></header>
+      <div class="goal" id="goal" hidden><i></i><span></span></div>
+      <div class="pred-chip" id="pred-chip" hidden></div>
+      <div class="handles" id="handles"></div>
+      <div class="results" id="results" hidden></div>
+      <div class="counter" id="counter" hidden><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="bg"/><circle cx="20" cy="20" r="17" class="fg"/></svg><b>0</b><span>strokes</span></div>
+      <div class="tools"><button class="round btn-voice" aria-label="Voice on or off"><svg viewBox="0 0 24 24" width="55%" height="55%" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="round btn-fs" aria-label="Full screen"><svg viewBox="0 0 24 24" width="55%" height="55%" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="round" id="btn-reset" aria-label="Start this stop again">↺</button></div>
+      <div class="tray" id="tray"></div>
+    </section>
+    <div class="say" id="say" hidden><img alt=""><div><b></b><p></p></div></div>
+    <div class="toast" id="toast" hidden></div>
+    <aside class="card" id="card" hidden></aside>
+    <div class="hand" id="hand" hidden aria-hidden="true"><i class="ring"></i><i class="f"></i></div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="understand" id="understand" hidden></div>
+    <div class="finale" id="finale" hidden><h2>You found the camp!</h2><p>A needle, a cork and a magnet led Pema and Grandpa through the fog.</p><div class="row"><button class="btn primary" id="finale-next">What we learned ›</button><button class="chip" id="finale-again">Play again</button></div></div>
+    <div class="teacher" id="teacher" hidden role="dialog" aria-label="Teacher shortcuts"><div class="t-card"><h3>Teacher shortcuts</h3><p>Jump anywhere for a demo. Press T (or hold the title for 2 seconds) to open this.</p>
+      <div class="t-grid"><button data-go="story">Opening story</button><button data-go="1">1 · What it pulls</button><button data-go="2">2 · Poles</button><button data-go="3">3 · North–south</button><button data-go="4">4 · Push and pull</button><button data-go="5">5 · Make a compass</button><button data-go="6">6 · Through the fog</button><button data-go="reset">Reset progress</button></div>
+      <button class="btn primary t-close">Close</button></div></div>
+  </div></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

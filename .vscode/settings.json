@@ -1,0 +1,7 @@
+{
+  "liveServer.settings.root": "/",
+  "liveServer.settings.port": 5506,
+  "files.exclude": { "node_modules": true, "dist": true },
+  "search.exclude": { "vendor": true, "src/vo": true, "dist-artifact": true, "node_modules": true },
+  "editor.tabSize": 2
+}

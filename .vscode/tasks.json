@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Dev server (Vite)", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "Build single file", "type": "npm", "script": "build:single", "group": "build", "problemMatcher": [] },
+    { "label": "Playtest all stops", "type": "shell", "command": "for i in 1 2 3 4 5 6; do npm run playtest -- $i; done", "problemMatcher": [] },
+    { "label": "Collect voice lines", "type": "shell", "command": "node tools/vo-lines.mjs", "problemMatcher": [] }
+  ]
+}
